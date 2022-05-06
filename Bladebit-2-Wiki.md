@@ -1,1 +1,0 @@
-Bladebit 2 User Guide
