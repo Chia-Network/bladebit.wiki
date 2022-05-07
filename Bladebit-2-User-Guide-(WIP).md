@@ -41,3 +41,27 @@ As an example, you can start plotting with the minimum configuration required li
 Where you would replace `<farmer_pub_key>` and `<pool_contract_address>` with your farmer public key and your pool contract address, respectively, `<temporary_dir>` and `<output_dir>` with paths to a temporary work directory and a final output directory, respectively.
 
 With this command, bladebit will immediately begin creating a plot. However, the default config is far from ideal as it will default to using the maximum available CPU threads for all phases.
+
+## Benchmarking
+Bladebit now contains integrated benchmarking tools for disk and memory using the same commands that are used in plotting, but can be done quickly to profile a system.
+iotest is for testing the storage
+
+For Linux
+`./bladebit -t 1 iotest -s 32G /mnt/ssd`
+
+For Windows
+`.\bladebit.exe -t 1 iotest -s 32G D:\temp\`
+
+memtest is for testing memory bandwidth
+`./bladebit -t <thread count> memtest -s 32G`
+
+## Starting out
+generally best practice to start out with -t (threads) at 2 less than the total thread count on your system, to reserve some threads for background and io. The default buckets is currently set to 256
+
+`./bladebit -t <thread count> -f <farmer key> -c <contract address> diskplot -t1 /mnt/ssd /mnt/hdd`
+
+you can add DRAM cache to reduce SSD writes with `--cache <amount> <units>` an example below
+
+`./bladebit -t <thread count> -f <farmer key> -c <contract address> diskplot --cache 32G -t1 /mnt/ssd /mnt/hdd`
+
+there are currently options to tune the threads in each phase
