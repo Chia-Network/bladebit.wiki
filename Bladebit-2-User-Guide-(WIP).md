@@ -65,3 +65,15 @@ you can add DRAM cache to reduce SSD writes with `--cache <amount> <units>` an e
 `./bladebit -t <thread count> -f <farmer key> -c <contract address> diskplot --cache 32G -t1 /mnt/ssd /mnt/hdd`
 
 there are currently options to tune the threads in each phase
+
+## Disk reads and writes
+currently the alpha with default 256 buckets is
+* 1.414 TB read per k=32 plot
+* 1.313 TB written per plot
+
+example bandwidth targets (will change in beta). burst bandwidth (from iotest) needs to currently be about 3-4x this to meet the plotting time requirement
+
+10 minute plot needs average bandwidth of 1313.5 GB / 600 seconds = 2.189 GB/s average write bandwidth. This can be achieved on a 32 core machine
+
+30 minute plot time = 1313.5 GB / 1800 seconds = 730 MB/s average write bandwidth
+
