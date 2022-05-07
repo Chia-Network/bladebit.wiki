@@ -70,6 +70,7 @@ there are currently options to tune the threads in each phase
 currently the alpha with default 256 buckets is
 * 1.414 TB read per k=32 plot
 * 1.313 TB written per plot
+* WAF = 1.076 (measured on P5510 3.84TB)
 
 example bandwidth targets (will change in beta). burst bandwidth (from iotest) needs to currently be about 3-4x this to meet the plotting time requirement
 
