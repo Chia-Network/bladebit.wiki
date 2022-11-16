@@ -66,6 +66,19 @@ you can add DRAM cache to reduce SSD writes with `--cache <amount> <units>` an e
 
 there are currently options to tune the threads in each phase
 
+## Optimal settings
+The optimal system configuration will be an enterprise SSD and 128GB of DRAM. With >99GB of cache in alternate mode, all of temp2 will be cached in ram.
+64 buckets will generally be the fastest since more data per bucket is getting transferred from the SSD to host memory. 64 buckets require around 11GB of system memory plus whatever is left for cache
+
+`./bladebit -f <farmer key> -c <contract address> -t <thread count> diskplot -t1 /mnt/ssd/ -b 64 --cache 99G -a /mnt/hdd`
+
+thread count should be set to whatever the maximum threads of the system minus 1 (total threads - 1) to reserve one thread for io thread. Additional tuning can be done on threads per phase, but if storage is not a bottleneck this will generally be the fastest setting.
+
+## Running from chia
+if you installed the latest Chia client, bladebit2 is included. The command line is changed from the binary to match the existing chiapos and madmax support as much as possible.
+
+`chia plotters bladebit2 -f <farmer key> -c <contract address> -r <thread count> -u 64 --cache 100G --alternante -t /mnt/ssd -d /mnt/hdd`
+
 ## Disk reads and writes
 currently the alpha with default 256 buckets is
 * 1.414 TB read per k=32 plot
