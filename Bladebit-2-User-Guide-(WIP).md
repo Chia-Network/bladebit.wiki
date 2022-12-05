@@ -77,7 +77,7 @@ thread count should be set to whatever the maximum threads of the system minus 1
 ## Running from chia
 if you installed the latest Chia client, bladebit2 is included. The command line is changed from the binary to match the existing chiapos and madmax support as much as possible.
 
-`chia plotters bladebit2 -f <farmer key> -c <contract address> -r <thread count> -u 64 --cache 100G --alternante -t /mnt/ssd -d /mnt/hdd`
+`chia plotters bladebit2 -f <farmer key> -c <contract address> -r <thread count> -u 64 --cache 100G --alternate -t /mnt/ssd -d /mnt/hdd`
 
 ## Disk reads and writes
 currently the alpha with default 256 buckets is
